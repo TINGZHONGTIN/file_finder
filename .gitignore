@@ -1,0 +1,17 @@
+# Rust 编译产物（最大头，必须排除）
+/target/
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+
+# 编译出的可执行文件
+*.exe
+
+# 编辑器 / IDE 本地状态
+.vscode/
+.idea/
+
+# Windows 杂项
+Thumbs.db
+desktop.ini

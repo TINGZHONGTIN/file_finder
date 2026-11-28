@@ -1,0 +1,11 @@
+[package]
+name = "file_finder"
+version = "0.1.0"
+edition = "2024"
+
+# src/bin/ 下还留着两个已停用的空壳（ff-find / ff-count），
+# 多个 bin 会让 `cargo run` 不知道该跑哪个，所以指定默认。
+# 把 src/bin 整个目录删掉后，这行留着也无害。
+default-run = "file_finder"
+
+[dependencies]
