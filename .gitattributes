@@ -1,0 +1,3 @@
+# The Python implementation used as the cross-check oracle for REPORT.md.
+# Marked vendored so GitHub's language statistics stay Rust-only.
+oracle/*.py linguist-vendored

@@ -5,6 +5,10 @@ Matching is case-insensitive. The output shows every hit, the totals, and the ti
 
 Written in Rust with **no third-party dependencies**.
 
+Correctness is validated against an independent Python implementation:
+see [REPORT.md](REPORT.md) for the cross-check method and measured results
+(hits agree line by line; Rust is slightly faster).
+
 ## Quick start
 
 ```bash
