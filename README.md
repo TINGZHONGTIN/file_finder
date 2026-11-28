@@ -61,8 +61,10 @@ bad = 0 :
 
 ```
 src/main.rs     the whole program: walk + output
-_retired/       old versions from before the rewrite, kept as archive
 ```
+
+The code before the rewrite (library + CLI + ctypes FFI + a Python cross-check script)
+is kept locally under `_retired/`, but it is **not** part of this repository.
 
 ## Build notes
 
@@ -74,5 +76,4 @@ cargo build --release --offline
 
 ## Status
 
-Single-file version, rewritten on 2026-11-27. The earlier multi-file version
-(library + CLI + ctypes FFI + a Python cross-check script) is kept in `_retired/`.
+Single-file version, rewritten on 2026-11-27.
