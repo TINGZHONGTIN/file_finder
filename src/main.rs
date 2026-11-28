@@ -52,11 +52,21 @@ fn main() {
     let mut args = std::env::args().skip(1);
     let dir = match args.next() {
         Some(d) => PathBuf::from(d),
-        None => { eprintln!("用法: file_finder <目录> <关键词>"); std::process::exit(1); }
+        None => { eprintln!("用法: file_finder <目录> <关键词> <最大bad数量>"); std::process::exit(1); }
     };
     let needle = match args.next() {
         Some(n) => n.to_lowercase(),
-        None => { eprintln!("用法: file_finder <目录> <关键词>"); std::process::exit(1); }
+        None => { eprintln!("用法: file_finder <目录> <关键词> <最大bad数量>"); std::process::exit(1); }
+    };
+    let badsum = match args.next() {
+        Some(b) => match b.trim().parse::<i64>() {
+            Ok(v) => v,
+            Err(_) => {
+                eprintln!("❌ 最大bad数量必须是整数: {}", b);
+                std::process::exit(1);
+            }
+        },
+        None => { eprintln!("用法: file_finder <目录> <关键词> <最大bad数量>"); std::process::exit(1); }
     };
     if !dir.is_dir() {
         eprintln!("❌ 不是有效目录: {}", dir.display());
@@ -74,12 +84,17 @@ fn main() {
     for _ in 0..20 { print!("----");} println!();
     println!("rust : {} -> {}", dir.display(), needle);
     println!();
-    println!("✅ 搜索完毕！共找到 {} / {} 个文件及文件夹及文件夹", find_sum, stats.visited);
+    println!("✅ 搜索完毕！共找到 {} / {} 个文件及文件夹及链接", find_sum, stats.visited);
     println!();
     println!("⏱️ 总耗时: {:.6} 秒", used_time.as_secs_f64());
     for _ in 0..20 { print!("----"); } println!();
     println!("bad = {} :", stats.bad.len());
     println!();
-    for i in &stats.bad { println!("{}", i.display());}
+    let mut indx: i64 = 0;
+    for i in &stats.bad {
+        if badsum > 0 && indx >= badsum { println!("......"); break; }
+        println!("{}", i.display());
+        indx += 1;
+    }
     for _ in 0..20 { print!("----"); }
 }
